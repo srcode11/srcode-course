@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من وش أسوّي؟ إلى مشروعك الأول · سركود</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+  :root{
+    --bg:#0D1117; --card:#161B22; --line:#30363d;
+    --green:#3FB950; --text:#E6EDF3; --muted:#8B949E; --white:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Tajawal',sans-serif; background:var(--bg); color:var(--text);
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .glowbg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .glowbg::before,.glowbg::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.14}
+  .glowbg::before{width:420px;height:420px;background:var(--green);top:-120px;right:-80px}
+  .glowbg::after{width:380px;height:380px;background:#1F6FEB;bottom:10%;left:-120px;opacity:.1}
+  main{position:relative;z-index:1}
+  header{text-align:center;padding:54px 0 30px}
+  .brand{font-family:ui-monospace,monospace;color:var(--green);font-weight:700;letter-spacing:1px;font-size:15px;margin-bottom:26px}
+  h1{font-size:40px;font-weight:800;line-height:1.25;color:var(--white);margin-bottom:6px}
+  h1 .g{color:var(--green)}
+  .sub{font-size:18px;color:var(--muted);max-width:540px;margin:14px auto 0}
+  .tagline{display:inline-block;margin-top:22px;background:var(--card);border:1px solid var(--line);padding:8px 18px;border-radius:40px;font-size:14px;color:var(--text)}
+  .tagline b{color:var(--green)}
+  section{padding:30px 0;border-top:1px solid rgba(48,54,61,.5)}
+  .h2{font-size:24px;font-weight:800;color:var(--white);margin-bottom:6px}
+  .h2 .g{color:var(--green)}
+  .lead{color:var(--muted);margin-bottom:20px;font-size:16px}
+  .pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:8px}
+  .pain p{font-size:17px;color:var(--text);margin-bottom:10px}
+  .pain p:last-child{margin-bottom:0}
+  .pain .q{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .step .n{font-family:ui-monospace,monospace;color:var(--green);font-weight:700;font-size:13px;margin-bottom:8px}
+  .step h3{font-size:18px;color:var(--white);font-weight:700;margin-bottom:6px}
+  .step p{font-size:14.5px;color:var(--muted)}
+  .inc{list-style:none;margin-top:6px}
+  .inc li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:10px}
+  .inc .ic{color:var(--green);font-weight:800;font-size:18px;flex-shrink:0;line-height:1.5}
+  .inc .t{font-size:16px;color:var(--text)}
+  .inc .t b{color:var(--white)}
+  .who{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .who li{list-style:none;padding:7px 0;font-size:16px;color:var(--text);display:flex;gap:10px}
+  .who li::before{content:"◆";color:var(--green);font-size:12px;line-height:1.7}
+  .price-card{background:linear-gradient(180deg,#132019,var(--card));border:1.5px solid var(--green);border-radius:18px;padding:34px 28px;text-align:center;margin-top:10px;position:relative;overflow:hidden}
+  .ribbon{position:absolute;top:16px;left:-42px;background:var(--green);color:#06250f;font-weight:800;font-size:12px;padding:5px 46px;transform:rotate(-45deg)}
+  .price-card .label{color:var(--muted);font-size:15px;margin-bottom:8px}
+  .price{font-size:52px;font-weight:800;color:var(--white);line-height:1}
+  .price .cur{font-size:22px;color:var(--green);font-weight:700}
+  .was{color:var(--muted);text-decoration:line-through;font-size:18px;margin-top:8px}
+  .limited{color:var(--green);font-size:14px;font-weight:700;margin-top:10px}
+  .cta{display:inline-block;margin-top:22px;background:var(--green);color:#06250f;font-weight:800;font-size:18px;padding:15px 44px;border-radius:12px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(63,185,80,.28)}
+  .cta-note{color:var(--muted);font-size:13.5px;margin-top:14px}
+  .buy li{list-style:none;counter-increment:b;display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .buy li::before{content:counter(b);background:var(--green);color:#06250f;font-weight:800;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+  .buy{counter-reset:b}
+  .buy .t{font-size:16px;color:var(--text)}
+  .buy .t b{color:var(--white)}
+  footer{text-align:center;padding:40px 0 60px;color:var(--muted);font-size:14px}
+  footer .brand2{font-family:ui-monospace,monospace;color:var(--green);font-weight:700;font-size:15px}
+  @media(max-width:560px){h1{font-size:30px} .grid{grid-template-columns:1fr} .price{font-size:44px}}
+</style>
+</head>
+<body>
+<div class="glowbg"></div>
+<main>
+<div class="wrap">
+  <header>
+    <div class="brand">سركود · SRCODE</div>
+    <h1>من وش أسوّي؟<br><span class="g">إلى مشروعك الأول</span></h1>
+    <p class="sub">دورة عربية عملية تمسك يدك من تنصيب المحرر إلى نشر مساعدك الذكي على رابط حقيقي — بدون ما تضيع في دوامة الكورسات.</p>
+    <div class="tagline">٦ حلقات · <b>مشروع حقيقي تنشره</b> · كتاب ودليل شامل</div>
+  </header>
+  <section>
+    <div class="h2">تحس إنك <span class="g">تايه</span>؟</div>
+    <div class="pain">
+      <p class="q">أي لغة أتعلّم؟ أي مجال يناسبني؟ أي مشروع أسوّي؟</p>
+      <p>الحيرة مو عيب فيك — المشكلة إنك تتنقّل بين كورسات بلا نهاية وما تطلع بشي تمسكه.</p>
+      <p>هالدورة تكسر الدوامة: <b style="color:var(--white)">مشروع واحد تبنيه بيدك</b>، والتجربة نفسها تكشف لك مجالك.</p>
+    </div>
+  </section>
+  <section>
+    <div class="h2">رحلتك في <span class="g">٦ خطوات</span></div>
+    <p class="lead">كل حلقة تبني على اللي قبلها — في النهاية عندك مساعد ذكي حقيقي منشور.</p>
+    <div class="grid">
+      <div class="step"><div class="n">UNIT 00</div><h3>جهّز</h3><p>تنصّب المحرر وتجهّز بيئتك — محرر واحد وبس.</p></div>
+      <div class="step"><div class="n">UNIT 01</div><h3>ابدأ</h3><p>تحدّد مشروعك وتوقف دوامة «وش أسوّي».</p></div>
+      <div class="step"><div class="n">UNIT 02</div><h3>خطّط</h3><p>ترسم مشروعك وملفاتك قبل أول سطر كود.</p></div>
+      <div class="step"><div class="n">UNIT 03</div><h3>ابنِ</h3><p>تكتب الكود سطر سطر — HTML وCSS وJavaScript.</p></div>
+      <div class="step"><div class="n">UNIT 04</div><h3>انشر</h3><p>تربطه بالذكاء وتنشره على رابط حقيقي.</p></div>
+      <div class="step"><div class="n">UNIT 05</div><h3>صلّح</h3><p>تتعلّم تقرأ الأخطاء وتحلّها بثقة.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="h2">وش <span class="g">تاخذ</span>؟</div>
+    <ul class="inc">
+      <li><span class="ic">✓</span><span class="t"><b>٦ حلقات فيديو</b> — شرح عملي خطوة بخطوة بلهجة واضحة.</span></li>
+      <li><span class="ic">✓</span><span class="t"><b>دليل شامل (Word/PDF)</b> — كل الكود سطر سطر، كل رابط، لقطات شاشة فعلية، وبرومتات جاهزة.</span></li>
+      <li><span class="ic">✓</span><span class="t"><b>مشروع حقيقي منشور</b> — مساعد ذكي تحطه بسيرتك وترسله لأي أحد.</span></li>
+      <li><span class="ic">✓</span><span class="t"><b>تحديثات مجانية</b> — أي إضافة للدورة توصلك.</span></li>
+    </ul>
+  </section>
+  <section>
+    <div class="h2">الدورة <span class="g">لك</span> لو…</div>
+    <div class="who">
+      <ul>
+        <li>مبتدئ وتايه وما تعرف من وين تبدأ.</li>
+        <li>خلّصت كورسات كثيرة وما طلعت بمشروع تمسكه.</li>
+        <li>تبغى تبني شي حقيقي تنشره، مو بس تتفرّج.</li>
+        <li>عندك فضول للذكاء الاصطناعي وتبغى تدخل فيه عملياً.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="price-card">
+      <div class="ribbon">إطلاق</div>
+      <div class="label">سعر الإطلاق — لفترة محدودة</div>
+      <div class="price"><span class="cur">ر.س</span> ٩٩</div>
+      <div class="was">١٤٩ ر.س</div>
+      <div class="limited">◆ العرض لأول عدد محدود من المشتركين</div>
+      <a class="cta" href="https://wa.me/966581540724?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9" target="_blank" rel="noopener">أطلبها عبر واتساب</a>
+      <div class="cta-note">وصول مدى الحياة · تحديثات مجانية</div>
+    </div>
+  </section>
+  <section id="buy">
+    <div class="h2">كيف <span class="g">تطلبها</span>؟</div>
+    <p class="lead">٣ خطوات بسيطة وتوصلك الدورة كاملة.</p>
+    <ul class="buy">
+      <li><span class="t">اضغط زر <b>واتساب</b> فوق وقول «أبغى الدورة».</span></li>
+      <li><span class="t">نرتّب لك <b>طريقة الدفع</b> على الخاص — سهلة وسريعة.</span></li>
+      <li><span class="t">توصلك <b>كل ملفات الدورة</b> فوراً — الفيديوهات + الدليل + الدعم.</span></li>
+    </ul>
+  </section>
+  <footer>
+    <div class="brand2">سركود · @srcode155</div>
+    <p style="margin-top:8px">من فكرة إلى منتج — نبرمج بالعربي.</p>
+  </footer>
+</div>
+</main>
+</body>
+</html>
